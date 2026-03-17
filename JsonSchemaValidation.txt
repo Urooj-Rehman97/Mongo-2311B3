@@ -1,0 +1,48 @@
+db.createCollection("Users",{
+  validator:{
+	$jsonSchema:{
+	 required:["name", "email"],
+	 title: "JSON Schema Validation",
+	 properties:{
+	   name:{
+	    bsonType: "string",
+	    description: "Name must be string or is required"
+	   },
+	    email:{
+	    bsonType: "string",
+	    description: "Name must be string or is required"
+	   }
+	 }
+	}
+  }
+})
+
+
+//Apply JSON Schema Validation on Existing Collection:
+
+db.runCommand({
+ collMod: "Students",
+ validator:{
+ $jsonSchema:{
+   required:["name","age","semester"],
+   title: "Validation",
+   properties:{
+     name:{
+	    bsonType: "string",
+	    description: "Name must be string or is required"
+	   },
+     age:{
+	    bsonType: "int",
+	    minimum:12,
+            maximum:20,
+	    description: "Age is required and Age must be in between 12 and 20"
+	   },
+     semester:{
+	    bsonType: "string",
+	    enum:["CPISM","DISM", "HDSE-I", "HDSE-II", "ADSE-I", "ADSE-II"],
+	    description: "Invalid Semester"
+	   },
+    }
+  }
+ }
+})

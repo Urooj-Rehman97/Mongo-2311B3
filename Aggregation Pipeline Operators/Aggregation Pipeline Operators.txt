@@ -1,0 +1,38 @@
+db.Students.aggregate([
+{$match:{age:22}}
+])
+
+db.Students.aggregate([
+{$match:{age:{$gt:20}}},
+{$sort:{age:1}}
+])
+
+
+db.Students.aggregate([
+{$match:{age:{$gt:20}}},
+{$sort:{age:1}},
+{$project:{name:1, age:1, semester:1, _id:0}}
+])
+
+db.Students.aggregate([
+{$match:{age:{$lte:22}}},
+{$sort:{age:1}},
+{$project:{name:1, age:1, semester:1, _id:0}}
+])
+
+db.Students.aggregate([
+{$match:{age:{$lte:22}}},
+{$sort:{age:1}},
+{$project:{name:1, age:1, semester:1, _id:0}},
+{$limit: 3}
+])
+
+db.Students.aggregate([
+{$match:{age:{$lte:22}}},
+{$sort:{age:1}},
+{$project:{name:1, age:1, semester:1, _id:0, isValidAge:{$gt:["age",20]}}}
+])
+
+db.Students.aggregate([
+{$sortByCount: "$semester"}
+])
